@@ -1,1 +1,12 @@
-# AZhu023.github.io
+# Tool Use in Capuchins — Interactive Website
+
+An interactive educational website built around the **Capuchin Monkey point of view**, exploring how wild terrestrial capuchins choose effective stone hammers and flat anvils to crack open hard nuts.
+
+## Files
+- `index.html` —
+  1. **Introduction Slideshow** (with interactive anatomy traits and auto-advance)
+  2. **Crack the Nut (POV)** (interactive surface/anvil + hammer stone selection with capuchin thought-process boxes, Round 1 & Round 2)
+  3. **Research & Sources** (quotes and MLA Works Cited)
+- `styles.css` — Tactile paper-cutout / field-notebook visual theme and strike/crack animations.
+- `script.js` — Slideshow controller and two-round capuchin tool-selection simulation.
+- `assets/` — Illustrated slide graphics.
