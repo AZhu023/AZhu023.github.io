@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tool Use in Capuchins — An Interactive POV Exploration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=10" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">🐒</span>
+        <div>
+          <h1>Tool Use in Capuchins</h1>
+          <p class="subtitle">Think like a wild capuchin using stones and stick probes</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button class="nav-pill active" data-target="intro-section" type="button">
+          1. Introduction
+        </button>
+        <button class="nav-pill" data-target="interactive-section" data-challenge="nut" type="button">
+          2. Nut Cracking
+        </button>
+        <button class="nav-pill" data-target="interactive-section" data-challenge="soil" type="button">
+          3. Digging Hard Soil
+        </button>
+        <button class="nav-pill" data-target="interactive-section" data-challenge="probe" type="button">
+          4. Stick Probes
+        </button>
+        <button class="nav-pill" data-target="citations-section" type="button">
+          5. Research &amp; Sources
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- SECTION 1: INTRODUCTION SLIDESHOW -->
+    <section id="intro-section" class="panel-section active" aria-labelledby="intro-heading">
+      <div class="section-banner">
+        <div>
+          <span class="eyebrow">Part 1 • Illustrated Introduction</span>
+          <h2 id="intro-heading">Who Are Capuchins &amp; How Do They Use Tools?</h2>
+        </div>
+
+        <div class="slideshow-controls">
+          <button id="autoplay-btn" class="btn btn-ghost" type="button" aria-pressed="false">
+            <span aria-hidden="true">▶</span>
+            <span id="autoplay-label">Auto-Advance</span>
+          </button>
+          <button id="skip-to-game-btn" class="btn btn-primary" type="button">
+            Jump to Interactive POV →
+          </button>
+        </div>
+      </div>
+
+      <div class="slideshow-card">
+        <div class="slide-visual-col">
+          <div class="cutout-frame">
+            <img
+              id="slide-image"
+              src="assets/capuchin-photo.jpg"
+              alt="Wild white-headed capuchin monkey perched in leafy branches showing its dark cap of hair and white facial markings"
+            />
+            <span id="slide-sticker" class="sticker-tag">Slide 1 of 3</span>
+          </div>
+
+          <div id="anatomy-pins" class="anatomy-chips" aria-label="Capuchin traits">
+            <button class="trait-chip active" data-trait="cap" type="button">Monk-like "Cap"</button>
+            <button class="trait-chip" data-trait="thumbs" type="button">Opposable Thumbs</button>
+            <button class="trait-chip" data-trait="tail" type="button">Prehensile Tail</button>
+            <button class="trait-chip" data-trait="size" type="button">30–55 cm Body</button>
+          </div>
+          <p id="trait-detail" class="trait-detail">
+            Named for the dark "cap" of hair on their heads, resembling the cowls of Capuchin monks.
+          </p>
+        </div>
+
+        <div class="slide-text-col">
+          <div class="slide-meta">
+            <span id="slide-kicker" class="slide-kicker">Meet the Monkey</span>
+            <h3 id="slide-title">Among the Most Intelligent New World Monkeys</h3>
+          </div>
+
+          <div id="slide-body" class="slide-body">
+            <!-- Populated by script.js -->
+          </div>
+
+          <div class="slideshow-footer">
+            <div class="slide-nav-buttons">
+              <button id="prev-slide-btn" class="btn btn-ghost" type="button">← Previous</button>
+              <button id="next-slide-btn" class="btn btn-primary" type="button">Next Slide →</button>
+            </div>
+            <div class="slide-dots" role="tablist" aria-label="Slide selector">
+              <button class="dot active" data-slide="0" type="button" aria-label="Slide 1"></button>
+              <button class="dot" data-slide="1" type="button" aria-label="Slide 2"></button>
+              <button class="dot" data-slide="2" type="button" aria-label="Slide 3"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: CAPUCHIN POV NUT-CRACKING INTERACTION -->
+    <section id="interactive-section" class="panel-section" aria-labelledby="pov-heading">
+      <div class="section-banner">
+        <div>
+          <span class="eyebrow">Part 2 • Capuchin Point of View</span>
+          <h2 id="pov-heading">Think Like a Capuchin: Stones, Soil &amp; Stick Probes</h2>
+        </div>
+
+        <div class="round-controls">
+          <span id="round-badge" class="round-badge">Round 1: Hammer &amp; Anvil Basics</span>
+          <button id="shuffle-btn" class="btn btn-ghost" type="button">🔀 Shuffle Objects</button>
+          <button id="reset-game-btn" class="btn btn-ghost" type="button">↺ Reset Experiment</button>
+        </div>
+      </div>
+
+      <div class="challenge-tabs" role="tablist" aria-label="Interactive tool-use challenges">
+        <button class="challenge-tab active" data-challenge="nut" type="button" role="tab" aria-selected="true">
+          🌰 1. Crack a Nut (Hammer &amp; Anvil)
+        </button>
+        <button class="challenge-tab" data-challenge="soil" type="button" role="tab" aria-selected="false">
+          🪨 2. Break Hard Soil (Digging Stones)
+        </button>
+        <button class="challenge-tab" data-challenge="probe" type="button" role="tab" aria-selected="false">
+          🪵 3. Probe Crevices &amp; Burrows (Sticks)
+        </button>
+      </div>
+
+      <div class="pov-layout pov-layout-wide">
+        <!-- TOP: CAPUCHIN THOUGHT BOX -->
+        <div class="thought-box-card" aria-live="polite">
+          <div class="capuchin-avatar-cutout" id="capuchin-avatar" data-mood="curious">
+            <img
+              src="assets/capuchin-photo.jpg"
+              alt="Capuchin monkey POV portrait"
+              class="avatar-photo"
+            />
+            <span id="mood-label" class="mood-pill">Curious</span>
+          </div>
+
+          <div class="thought-bubble-content">
+            <div class="thought-header">
+              <span class="thought-speaker">Capuchin Thought Process (POV)</span>
+            </div>
+            <p id="thought-text" class="thought-text">
+              "I smell a rich palm nut inside this rock-hard shell! My teeth can't bite through it.
+              First, I need a steady, flat surface to rest the nut on—and then a heavy, blunt stone to hammer it!"
+            </p>
+            <div id="thought-criteria-bar" class="criteria-pills">
+              <span class="crit-pill" id="crit-surface">Surface: Not chosen</span>
+              <span class="crit-pill" id="crit-weight">Weight: —</span>
+              <span class="crit-pill" id="crit-hardness">Hardness: —</span>
+              <span class="crit-pill" id="crit-shape">Shape: —</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- BIG INTERACTIVE PICTURE WITH RANDOMLY PLACED CLICKABLE OBJECTS -->
+        <div class="diorama-stage diorama-stage-big" id="diorama-stage">
+          <div class="stage-top-bar">
+            <div id="stage-sky-tag" class="stage-sky-tag">Forest Floor Clearing — Click a Step 1 surface &amp; Step 2 stone in the scene, then strike!</div>
+            <div class="stage-legend" id="stage-legend">
+              <span class="legend-pill legend-step1" id="legend-step1">1 = Surface / Anvil</span>
+              <span class="legend-pill legend-step2" id="legend-step2">2 = Tool</span>
+            </div>
+          </div>
+
+          <div class="stage-scene stage-scene-big" id="stage-scene">
+            <!-- Center Active Stage Zone -->
+            <div class="center-stage-zone">
+              <!-- Animated Tool Held by Capuchin Hands -->
+              <div id="held-tool-wrapper" class="held-tool-wrapper empty" aria-live="polite">
+                <div id="held-tool-svg" class="held-tool-cutout"></div>
+                <span id="held-tool-label" class="held-label">No tool in hand</span>
+              </div>
+
+              <!-- Impact Burst -->
+              <div id="impact-burst" class="impact-burst" aria-hidden="true"></div>
+
+              <!-- Dynamic Target Cutout (Nut / Soil Target / Crevice Target) -->
+              <div id="nut-object" class="nut-object no-surface" role="button" tabindex="0" title="Click to test your selected tool">
+                <div id="target-svg-container" class="target-svg-container">
+                  <svg id="nut-whole-svg" viewBox="0 0 100 90" class="cutout-svg nut-svg">
+                    <path d="M18 48 C18 22, 42 12, 54 14 C72 16, 86 30, 84 52 C82 72, 62 80, 44 78 C26 76, 18 64, 18 48 Z"
+                          fill="#7a4b2a" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" />
+                    <path d="M18 48 C18 22, 42 12, 54 14 C72 16, 86 30, 84 52 C82 72, 62 80, 44 78 C26 76, 18 64, 18 48 Z"
+                          fill="#7a4b2a" stroke="#3b2212" stroke-width="2.5" />
+                    <path d="M36 22 C44 35, 42 58, 34 70" fill="none" stroke="#533018" stroke-width="2.5" stroke-linecap="round" />
+                    <path d="M58 18 C64 36, 62 56, 56 74" fill="none" stroke="#533018" stroke-width="2.5" stroke-linecap="round" />
+                    <ellipse cx="42" cy="36" rx="7" ry="4" transform="rotate(-25 42 36)" fill="#9c663d" opacity="0.7" />
+                  </svg>
+                  <svg id="nut-cracked-svg" viewBox="0 0 120 90" class="cutout-svg nut-svg hidden">
+                    <!-- Left Shell -->
+                    <path d="M12 52 C12 28, 34 18, 48 22 L40 46 L50 64 L36 76 C20 74, 12 64, 12 52 Z"
+                          fill="#7a4b2a" stroke="#ffffff" stroke-width="4" />
+                    <path d="M12 52 C12 28, 34 18, 48 22 L40 46 L50 64 L36 76 C20 74, 12 64, 12 52 Z"
+                          fill="#7a4b2a" stroke="#3b2212" stroke-width="2.2" />
+                    <!-- Tasty Kernel -->
+                    <ellipse cx="60" cy="54" rx="15" ry="12" fill="#f7e3a1" stroke="#c89b3c" stroke-width="2.5" />
+                    <circle cx="56" cy="51" r="3" fill="#fff5cf" />
+                    <!-- Right Shell -->
+                    <path d="M74 20 C94 22, 108 36, 106 56 C104 72, 88 78, 72 74 L80 54 L68 38 Z"
+                          fill="#7a4b2a" stroke="#ffffff" stroke-width="4" />
+                    <path d="M74 20 C94 22, 108 36, 106 56 C104 72, 88 78, 72 74 L80 54 L68 38 Z"
+                          fill="#7a4b2a" stroke="#3b2212" stroke-width="2.2" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Surface / Ground / Habitat Cutout -->
+              <div id="surface-display" class="surface-display">
+                <div id="surface-svg-container" class="surface-svg-container">
+                  <div class="surface-placeholder">Click a "1" surface inside the picture</div>
+                </div>
+                <span id="surface-label" class="surface-tag">No surface selected</span>
+                <button id="switch-target-btn" class="btn-mini switch-target-btn hidden" type="button">
+                  🔄 Switch Target Spot
+                </button>
+              </div>
+            </div>
+
+            <!-- Scattered Clickable Objects Placed Randomly Inside Picture -->
+            <div id="scene-scatter-layer" class="scene-scatter-layer">
+              <div id="surface-options" class="scatter-group" aria-label="Step 1 targets and surfaces">
+                <!-- Populated & randomly positioned by script.js -->
+              </div>
+              <div id="tool-options" class="scatter-group" aria-label="Step 2 tools and stones">
+                <!-- Populated & randomly positioned by script.js -->
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-action-bar">
+            <button id="strike-btn" class="btn btn-primary btn-large" type="button" disabled>
+              🪨 Strike Nut With Selected Tool
+            </button>
+            <button id="next-round-btn" class="btn btn-secondary btn-large hidden" type="button">
+              Try Round 2: Heavy vs. Deceptively Big →
+            </button>
+          </div>
+        </div>
+
+        <!-- BOTTOM: DISCOVERY LOG & INSTRUCTIONS -->
+        <div class="bottom-info-grid">
+          <div class="tray-card">
+            <div class="tray-header">
+              <span class="step-num">Guide</span>
+              <h3 id="step1-title">Choose Where to Place the Nut</h3>
+            </div>
+            <p class="tray-hint" id="step1-hint">Capuchins need an <strong>anvil</strong>—what happens on different surfaces?</p>
+            <div class="tray-header" style="margin-top: 0.75rem;">
+              <span class="step-num">Step 2</span>
+              <h3 id="step2-title">Pick a Stone or Object to Strike</h3>
+            </div>
+            <p class="tray-hint" id="tool-tray-hint">Click any cutout object scattered in the picture to test how a capuchin evaluates it.</p>
+          </div>
+
+          <div class="tray-card discovery-card">
+            <div class="tray-header">
+              <span class="step-num">Log</span>
+              <h3>What Capuchins Look For</h3>
+            </div>
+            <ul id="discovery-list" class="discovery-list discovery-list-grid">
+              <li data-key="anvil">⬜ <strong>Flat Anvil:</strong> Solid flat surface so force doesn't sink or bounce away</li>
+              <li data-key="weight">⬜ <strong>Enough Weight:</strong> Heavy enough to fracture the tough shell</li>
+              <li data-key="hardness">⬜ <strong>Hard Material:</strong> Won't crumble or squash when hitting the nut</li>
+              <li data-key="blunt">⬜ <strong>Blunt Shape:</strong> Broad striking face instead of a fragile sharp tip</li>
+              <li data-key="density">⬜ <strong>Weight Over Size (Round 2):</strong> Testing density by lifting, not just looking!</li>
+              <li data-key="dig-stone">⬜ <strong>Soil-Breaking Stone:</strong> Sturdy rock to break hard soil for roots, storage organs, insects &amp; spiders</li>
+              <li data-key="stick-probe">⬜ <strong>Modified Stick Probe:</strong> Trimmed stick to dip for honey or flush lizards, bees &amp; scorpions</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: COLLECTED DATA & CITATIONS -->
+    <section id="citations-section" class="panel-section" aria-labelledby="sources-heading">
+      <div class="section-banner">
+        <div>
+          <span class="eyebrow">Part 3 • Field Notes &amp; Bibliography</span>
+          <h2 id="sources-heading">Research Quotes &amp; Works Cited</h2>
+        </div>
+      </div>
+
+      <div class="sources-grid">
+        <article class="source-card">
+          <span class="source-tag">Behavior &amp; Tool Use</span>
+          <h3>Wild Capuchin Hammer &amp; Anvil Use</h3>
+          <blockquote>
+            “We recently discovered that wild capuchins with terrestrial habits [7] use hammers to crack open nuts on anvils”
+            <footer>— Visalberghi et al.</footer>
+          </blockquote>
+          <p>
+            In practice, this means capuchins select a <strong>blunt, heavy, durable stone</strong> (the hammer)
+            and pair it with a <strong>flat, stable surface</strong> (the anvil) to break open hard foods they could never
+            open by hand.
+          </p>
+        </article>
+
+        <article class="source-card">
+          <span class="source-tag">Species Overview</span>
+          <h3>Physical Traits &amp; Intelligence</h3>
+          <blockquote>
+            “Capuchins, considered among the most intelligent of the New World monkeys, are named for their ‘caps’ of hair, which resemble the cowls of Capuchin monks. These monkeys are round-headed and stockily built, with fully haired prehensile tails and opposable thumbs. The body is 30–55 cm (12–22 inches) long, with a tail of about the same length. Coloration ranges from pale to dark brown or black, with white facial markings in some of the four species.”
+            <footer>— Britannica, “Capuchin Monkey”</footer>
+          </blockquote>
+          <p>
+            Their opposable thumbs and high cognitive problem-solving ability allow them to grip, lift, inspect,
+            and aim heavy stones effectively.
+          </p>
+        </article>
+        <article class="source-card">
+          <span class="source-tag">Digging &amp; Stick Probes</span>
+          <h3>Underground Food &amp; Crevice Extraction</h3>
+          <blockquote>
+            Wild bearded capuchins use stones to break up hard soil and reach roots, underground storage organs, insects, and spiders—and modify and use stick probes to dip for honey or flush out prey like lizards, bees, and scorpions from crevices and burrows.
+            <footer>— Valença, Affonço, and Falótico (<em>Scientific Reports</em>, 2024)</footer>
+          </blockquote>
+          <p>
+            Rather than relying on just one tool type, capuchins match each tool to the obstacle: sturdy stones for breaking compacted earth, and trimmed smooth sticks for narrow holes and burrows.
+          </p>
+        </article>
+      </div>
+
+      <div class="works-cited-card">
+        <h3>Works Cited</h3>
+        <ul class="mla-list">
+          <li>
+            <em>Capuchin Monkey | Primate Behavior &amp; Diet | Britannica</em>,
+            <a href="https://www.britannica.com/animal/capuchin-monkey" target="_blank" rel="noopener noreferrer">
+              www.britannica.com/animal/capuchin-monkey
+            </a>. Accessed 30 Oct. 2026.
+          </li>
+          <li>
+            Valença, Tatiane, et al. “Wild Capuchin Monkeys Use Stones and Sticks to Access Underground Food.”
+            <em>Scientific Reports</em>, vol. 14, 6 May 2024, article 10415,
+            <a href="https://www.nature.com/articles/s41598-024-61243-8" target="_blank" rel="noopener noreferrer">
+              www.nature.com/articles/s41598-024-61243-8
+            </a>. Accessed 13 Dec. 2026.
+          </li>
+          <li>
+            Visalberghi E; Addessi E; Truppa V; Spagnoletti N; Ottoni E; Izar P; Fragaszy D;
+            “Selection of Effective Stone Tools by Wild Bearded Capuchin Monkeys.”
+            <em>CB</em>, U.S. National Library of Medicine,
+            <a href="https://pubmed.ncbi.nlm.nih.gov/19147358/" target="_blank" rel="noopener noreferrer">
+              pubmed.ncbi.nlm.nih.gov/19147358/
+            </a>. Accessed 30 Oct. 2026.
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Tool Use in Capuchins • Interactive Educational Project</p>
+  </footer>
+
+  <script src="script.js?v=10"></script>
+</body>
+</html>
